@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Gift 🌸</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#020611;color:white;font-family:Georgia,serif}
+#app{position:relative;width:100vw;height:100vh;overflow:hidden;background:
+radial-gradient(circle at 70% 16%,#24466f 0,transparent 24%),
+radial-gradient(circle at 45% 65%,#102b4d 0,transparent 45%),
+linear-gradient(145deg,#01030a,#07162c 65%,#02050d)}
+#stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#9bc4ff 1px,transparent 1px);background-size:83px 83px,137px 137px;opacity:.7}
+.moon{position:absolute;right:8vw;top:7vh;width:110px;height:110px;border-radius:50%;background:#fff8d8;box-shadow:0 0 30px #fff4bd,0 0 90px #9cc5ff55;z-index:2}.moon:after{content:"";position:absolute;left:24px;top:-7px;width:101px;height:101px;border-radius:50%;background:#07152b}
+#intro{position:absolute;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;max-width:560px;text-align:center}
+#intro h1{font-size:clamp(27px,7vw,50px);margin:0 0 25px;text-shadow:0 0 25px #91bfff}
+button{margin:0 8px;padding:13px 29px;border-radius:30px;border:1px solid #d4b768;background:#07172e;color:white;font-size:17px;box-shadow:0 0 20px #16436d;cursor:pointer}
+#no{display:none;margin-top:20px;color:#ead18d;font:16px Arial;background:#030b18dd;padding:12px;border-radius:12px}
+.flower{position:absolute;width:105px;height:105px;z-index:20;opacity:0;transform:scale(.05) rotate(var(--r));animation:flowerIn 1.5s var(--d) cubic-bezier(.2,.8,.2,1) forwards}
+.petal{position:absolute;left:50%;top:50%;width:37px;height:72px;border-radius:75% 75% 48% 48%;transform-origin:50% 88%;filter:drop-shadow(0 5px 8px #0009)}
+.p1{transform:translate(-50%,-88%) rotate(0)}.p2{transform:translate(-50%,-88%) rotate(72deg)}.p3{transform:translate(-50%,-88%) rotate(144deg)}.p4{transform:translate(-50%,-88%) rotate(216deg)}.p5{transform:translate(-50%,-88%) rotate(288deg)}
+.c{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:#e6c24e;box-shadow:0 0 18px #f5d766}
+.white .petal{background:linear-gradient(135deg,#fff,#dce8f6)}.pink .petal{background:linear-gradient(135deg,#fff0f7,#dc76ac)}.purple .petal{background:linear-gradient(135deg,#f4eaff,#9674d7)}.yellow .petal{background:linear-gradient(135deg,#fff8c8,#e2bb35)}
+.emoji{position:absolute;z-index:35;font-size:clamp(20px,5vw,34px);opacity:0;animation:float 3s var(--d) ease-in-out infinite}
+#final{position:absolute;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;text-align:center;opacity:0;animation:show 1.5s 8s forwards;text-shadow:0 0 25px #000}
+#final small{font:700 12px Arial;letter-spacing:5px;color:#dfc274}#final h2{font-size:clamp(28px,8vw,54px);font-style:italic;margin:10px 0}#final p{font:16px Arial;color:#f0dda8}
+@keyframes flowerIn{0%{opacity:0;transform:scale(.05) rotate(var(--r)) translate(0,70px)}70%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes float{0%{opacity:0;transform:translateY(20px)}20%,75%{opacity:1}100%{opacity:0;transform:translateY(-35px)}}
+@keyframes show{to{opacity:1}}
+@media(max-width:500px){.moon{width:80px;height:80px}.moon:after{width:73px;height:73px;left:17px}.flower{width:76px;height:76px}.petal{width:28px;height:53px}.c{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<div id="app"><div id="stars"></div><div class="moon"></div>
+<div id="intro"><h1>Are you ready for this gift? 🎁</h1><button onclick="start()">YES 💙</button><button onclick="nope()">NO 😂</button><div id="no">Rj3i diri YES al patrona 😂🫶🏻</div></div>
+<div id="final"><small>FOR YOU</small><h2>A little gift for my online friend 🎁</h2><p>🌸 🥹🫶🏻✨ just for you 🌷✨</p></div>
+<script>
+const colors=['white','pink','purple','yellow'];
+const positions=[
+[6,10],[24,7],[45,8],[67,7],[84,12],
+[2,29],[20,25],[39,28],[58,24],[78,27],[91,32],
+[7,50],[28,45],[49,48],[70,46],[88,51],
+[4,72],[22,68],[43,73],[62,68],[82,72],
+[13,89],[35,88],[56,91],[76,87]
+];
+function nope(){document.getElementById('no').style.display='block'}
+function start(){
+ document.getElementById('intro').style.display='none';
+ positions.forEach((p,i)=>{
+   const f=document.createElement('div'); f.className='flower '+colors[i%4];
+   f.style.left=p[0]+'vw';f.style.top=p[1]+'vh';f.style.setProperty('--d',(i*.22)+'s');f.style.setProperty('--r',((i%5)*16-32)+'deg');
+   f.innerHTML='<i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="c"></i>';
+   document.getElementById('app').appendChild(f);
+ });
+ ['🥹','🫶🏻','✨','🌷','💫','😂','🌸','🎁'].forEach((e,i)=>{
+   const x=document.createElement('div');x.className='emoji';x.textContent=e;x.style.left=(8+i*11)+'vw';x.style.top=(18+(i%4)*18)+'vh';x.style.setProperty('--d',(4+i*.4)+'s');document.getElementById('app').appendChild(x)
+ })
+}
+</script></div></body></html>
